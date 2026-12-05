@@ -105,7 +105,7 @@ Pictured (4–18):
 - **(12) Machado & González — CONFIRMED (El País, Al Jazeera, La Patilla; also in live #1/#2/#3).** Exiled leaders rally together at Coromoto (Guanare) for Venezuela elections.
 - **(13) Bolivia strike — REPORTED (Infobae, ANF, Reuters; live #1/#2).** Diesel-subsidy strike day 6; transport unions keep highway blockades in Santa Cruz and Potosí after talks with President Paz's government broke down.
 - **(14) Meloni at Atreju — TODAY (ANSA, Guardian; live #1/#2).** Italian PM gives keynote at Rome's Atreju rally, Circus Maximus, 18:00 CET.
-- **(15) KZN gales — REPORTED (SAWS, SABC, Citizen; live #1).** Severe Saturday storms fell trees, ripped roofs, collapsed walls along the KwaZulu-Natal coast.
+- **(33) KZN gales — REPORTED (SAWS, SABC, Citizen; live #1).** Severe Saturday storms fell trees, ripped roofs, collapsed walls along the KwaZulu-Natal coast. (Moved to ALSO in v3.)
 - **(16) F1 Abu Dhabi qualifying — TODAY (F1; live #1/#2 timelines 14:00).** Title decider qualifying; Norris fastest in final practice (live #3 ALSO).
 - **(17) SpaceX NROL-132 — TODAY (SpaceX/VC Star, 5 Dec).** Falcon 9 due 19:48 UTC from Vandenberg SLC-4E; booster B1088 on its 21st flight; NRO reconnaissance satellites.
 - **(15) Riyadh missile downed — CONFIRMED (Reuters, 5 Dec, early Saturday).** Saudi-led coalition intercepted and destroyed a Houthi ballistic missile toward the Riyadh region early Saturday, plus a drone the same morning; civil-defence alert, then all-clear; third night in a row of Houthi fire on the capital. Live #2 has it as hero 2; live #1 and #3 miss it.
