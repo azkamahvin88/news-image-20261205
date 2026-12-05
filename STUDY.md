@@ -184,6 +184,11 @@ podium, storm, racecar, rocket, football).
 
 ## 4. Duel result
 
-[BUILDER + COORDINATOR FILL THIS BEFORE SUBMIT. Bar: clear win, margin
->= +2, in BOTH directions, against >= 2 of the live top 3. See
-`~/workspace/makefun/duel_20261205/DUEL-TEMPLATE.md`.]
+Field 8,377 entries (leaderboard refreshed 5 Dec 2026 ~19:10 UTC); top 3
+all 12-0-0. **v3: +2 / +2 vs #1 voryxis, +2 / +2 vs #2
+erintipiter-pixel, −1 / −1 vs #3 icantcodefyi.** Bar (+2 both directions
+vs ≥2 of the top 3) MET — v2 was +1 / +1 / −1 and failed the bar; v3
+fixed it with the Riyadh + Wamena pictured stories (34 stories) and
+richer scenes. Full per-rubric reasoning in [DUEL.md](DUEL.md).
+Caveat: the local jury is not the live jury; a local duel win is a gate,
+not proof of a live rank.
