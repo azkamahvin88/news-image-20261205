@@ -105,7 +105,7 @@ d.rectangle([0, 0, W, 100], fill=NAVY)
 d.rectangle([0, 100, W, 103], fill=GOLD)
 text(512, 10, "T H E   W O R L D   I N   O N E   D A Y", SANS_B(15), fill=GOLD_L, anchor="ma")
 text(512, 30, "Saturday 5 December 2026", SERIF_B(44), fill=(255, 255, 255), anchor="ma")
-text(14, 84, "32 STORIES  ·  12 REGIONS  ·  18 DRAWN SCENES", SANS_B(9), fill=(170, 190, 220))
+text(14, 84, "34 STORIES  ·  12 REGIONS  ·  18 DRAWN SCENES", SANS_B(9), fill=(170, 190, 220))
 text(1010, 84, "BUILT 5 DEC 2026, ~18:00 UTC", SANS_B(9), fill=(170, 190, 220), anchor="ra")
 
 # ---------------------------------------------------------------- subhead
@@ -186,6 +186,11 @@ def scene_dam(x, y, w_, h_):
         d.rectangle([bx, y + 78 - bh_, bx + bw_, y + 78], fill=(70, 80, 100))
     # dam wall across the Dnipro
     d.rectangle([x, y + 78, x + w_, y + h_ - 18], fill=(150, 145, 135))
+    # road across the dam top, shut: barrier stripes
+    d.rectangle([x, y + 78, x + w_, y + 84], fill=(60, 60, 65))
+    for i in range(6):
+        d.rectangle([x + 12 + i * 52, y + 78, x + 28 + i * 52, y + 84],
+                    fill=(255, 220, 60) if i % 2 == 0 else (220, 40, 40))
     for i in range(9):
         d.line([(x + 18 + i * 36, y + 78), (x + 18 + i * 36, y + h_ - 18)], fill=(120, 115, 105), width=2)
     # river below
@@ -282,234 +287,324 @@ PICTURED = [
     dict(n=14, scene="podium", title="MELONI AT ATREJU",
          body="Italian PM keynotes Rome's Atreju rally at the Circus Maximus.",
          source="ANSA · Guardian", badge="TODAY"),
-    dict(n=15, scene="storm", title="KZN GALES BATTER COAST",
-         body="Severe storms fell trees, ripped roofs along KwaZulu-Natal's coast.",
-         source="SAWS · Citizen", badge="REPORTED"),
+    dict(n=15, scene="missile", title="HOUTHI MISSILE DOWNED",
+         body="Coalition downs a Houthi missile and drone aimed at Riyadh.",
+         source="Reuters · Al Jazeera", badge="CONFIRMED"),
     dict(n=16, scene="racecar", title="F1: ABU DHABI QUALIFYING",
          body="Title decider: Norris, Verstappen and Piastri fight for pole.",
          source="F1", badge="TODAY"),
     dict(n=17, scene="rocket", title="SPACEX: NROL-132, 19:48 UTC",
          body="Falcon 9 to lift spy satellites from Vandenberg; booster on flight 21.",
          source="SpaceX", badge="TODAY"),
-    dict(n=18, scene="football", title="16 SIDES PLAY WWC DECIDERS",
-         body="Round 2 second legs settle Europe's Brazil 2027 berths.",
-         source="UEFA · FIFA", badge="TODAY"),
+    dict(n=18, scene="hercules", title="HERCULES AIRLIFT: WAMENA",
+         body="TNI flies 3 Hercules to evacuate Wamena residents; 6 sorties, free.",
+         source="Antara · jawawa.id", badge="CONFIRMED"),
 ]
 
 
 def p_ballot(x, y, w_, h_):
     sky(x, y, w_, h_, (150, 200, 140), (220, 235, 200))
-    d.rectangle([x + w_ / 2 - 34, y + h_ - 34, x + w_ / 2 + 34, y + h_ - 6], fill=(30, 110, 60))
-    d.rectangle([x + w_ / 2 - 40, y + h_ - 40, x + w_ / 2 + 40, y + h_ - 30], fill=(22, 85, 45))
-    d.rectangle([x + w_ / 2 - 12, y + h_ - 38, x + w_ / 2 + 12, y + h_ - 34], fill=(20, 20, 20))
-    d.ellipse([x + w_ / 2 - 6, y + 8, x + w_ / 2 + 6, y + 20], fill=(255, 255, 255), outline=(150, 150, 150))
-    d.text((x + w_ / 2, y + 26), "VOTE", font=SANS_B(9), fill=NAVY, anchor="ma")
+    sun(x + 28, y + 14, 11)
+    for i, px in enumerate([x + 22, x + 52, x + 82, x + 112]):
+        col = [(30, 110, 60), (200, 60, 50), (40, 90, 160), (230, 180, 40)][i]
+        d.ellipse([px - 8, y + 28, px + 8, y + 44], fill=(60, 50, 45))
+        d.polygon([(px - 11, y + 44), (px, y + 34), (px + 11, y + 44),
+                   (px + 11, y + h_ - 6), (px - 11, y + h_ - 6)], fill=col)
+    d.rectangle([x + w_ - 58, y + 30, x + w_ - 8, y + h_ - 6], fill=(30, 110, 60))
+    d.rectangle([x + w_ - 62, y + 24, x + w_ - 4, y + 30], fill=(22, 85, 45))
+    d.rectangle([x + w_ - 42, y + 25, x + w_ - 24, y + 29], fill=(20, 20, 20))
+    d.ellipse([x + w_ - 40, y + 10, x + w_ - 26, y + 24], fill=(255, 255, 255),
+              outline=(150, 150, 150))
+    d.text((x + w_ - 33, y + 38), "VOTE", font=SANS_B(8), fill=(255, 255, 255), anchor="ma")
 
 
 def p_bitcoin(x, y, w_, h_):
-    d.rectangle([x, y, x + w_, y + h_], fill=(30, 30, 40))
-    d.ellipse([x + w_ / 2 - 24, y + 4, x + w_ / 2 + 24, y + 52], fill=(247, 147, 26))
-    d.text((x + w_ / 2, y + 12), "₿", font=SANS_B(26), fill=(255, 255, 255), anchor="ma")
-    d.line([(x + w_ - 34, y + 8), (x + w_ - 14, y + 28), (x + w_ - 26, y + 28)], fill=(255, 80, 80), width=3)
-    d.line([(x + w_ - 34, y + 8), (x + w_ - 14, y + 28)], fill=(255, 80, 80), width=3)
-    d.line([(x + 12, y + 44), (x + 40, y + 30)], fill=(255, 80, 80), width=2)
+    d.rectangle([x, y, x + w_, y + h_], fill=(20, 24, 40))
+    for i in range(4):
+        d.line([(x + 8, y + 12 + i * 12), (x + w_ - 8, y + 12 + i * 12)],
+               fill=(45, 50, 70), width=1)
+    d.ellipse([x + 14, y + 8, x + 58, y + 52], fill=(247, 147, 26))
+    d.text((x + 36, y + 30), "B", font=SANS_B(24), fill=(255, 255, 255), anchor="mm")
+    d.line([(x + 66, y + 14), (x + 96, y + 30), (x + 118, y + 24),
+            (x + 146, y + 44), (x + w_ - 10, y + 52)], fill=(255, 60, 60), width=3)
+    d.polygon([(x + w_ - 10, y + 52), (x + w_ - 20, y + 46), (x + w_ - 20, y + 58)],
+              fill=(255, 60, 60))
+    d.text((x + 6, y + h_ - 12), "$43,671", font=SANS_B(9), fill=(255, 220, 90), anchor="la")
 
 
 def p_tanker(x, y, w_, h_):
-    sky(x, y, w_, h_, (120, 170, 210), (190, 215, 235))
-    d.rectangle([x, y + h_ - 22, x + w_, y + h_], fill=(28, 80, 120))
-    d.polygon([(x + 18, y + h_ - 34), (x + w_ - 18, y + h_ - 34), (x + w_ - 34, y + h_ - 12),
-               (x + 34, y + h_ - 12)], fill=(60, 60, 70))
-    for i, col in enumerate([(200, 60, 50), (40, 120, 180), (240, 180, 40)]):
-        d.rectangle([x + 34 + i * 44, y + h_ - 52, x + 72 + i * 44, y + h_ - 34], fill=col)
-    d.ellipse([x + w_ - 60, y + 6, x + w_ - 40, y + 22], fill=(120, 120, 120))
-    d.ellipse([x + w_ - 52, y + 12, x + w_ - 30, y + 30], fill=(100, 100, 100))
-    d.polygon([(x + w_ - 44, y + 22), (x + w_ - 38, y + 6), (x + w_ - 30, y + 22)], fill=(255, 140, 0))
+    sky(x, y, w_, h_, (235, 200, 150), (250, 225, 185))
+    d.rectangle([x, y + h_ * 0.62, x + w_, y + h_], fill=(30, 80, 130))
+    for i in range(4):
+        d.line([(x + 8 + i * 46, y + h_ - 10), (x + 38 + i * 46, y + h_ - 10)],
+               fill=(140, 200, 235), width=2)
+    d.rectangle([x + 18, y + 22, x + w_ - 18, y + 38], fill=(90, 30, 25))
+    d.rectangle([x + 30, y + 12, x + 52, y + 22], fill=(200, 200, 200))
+    d.line([(x + 41, y + 12), (x + 41, y + 4)], fill=(60, 60, 60), width=2)
+    d.rectangle([x + w_ - 52, y + 16, x + w_ - 34, y + 22], fill=(240, 240, 240))
+    for sx, sy, sr in [(x + 44, y + 8, 9), (x + 58, y + 4, 11), (x + 74, y + 8, 8)]:
+        d.ellipse([sx - sr, sy - sr // 2, sx + sr, sy + sr // 2], fill=(90, 90, 95))
+    for fx, fy in [(x + 40, y + 20), (x + 52, y + 16), (x + 64, y + 21)]:
+        d.polygon([(fx, fy - 7), (fx + 4, fy), (fx - 4, fy)], fill=(255, 120, 30))
+    d.text((x + 6, y + h_ - 12), "33 SAFE", font=SANS_B(8), fill=(255, 255, 255), anchor="la")
 
 
 def p_forum(x, y, w_, h_):
-    sky(x, y, w_, h_, (150, 190, 220), (220, 232, 242))
-    for bx, bw_, bh_ in [(x + 16, 22, 34), (x + 44, 26, 46), (x + 76, 30, 40),
-                         (x + 112, 24, 52), (x + 142, 26, 36), (x + 172, 18, 28)]:
-        d.rectangle([bx, y + h_ - 6 - bh_, bx + bw_, y + h_ - 6], fill=(70, 90, 120))
-    d.pieslice([x + w_ / 2 - 18, y + 2, x + w_ / 2 + 18, y + 30], 180, 360, fill=(190, 160, 90))
+    sky(x, y, w_, h_, (70, 60, 90), (140, 120, 150))
+    d.rectangle([x, y + h_ - 16, x + w_, y + h_], fill=(40, 35, 50))
+    for i, fx in enumerate([x + 16, x + 46, x + 76, x + 106, x + 136, x + 162]):
+        d.line([(fx, y + h_ - 16), (fx, y + 22)], fill=(200, 200, 200), width=2)
+        d.rectangle([fx - 6, y + 8, fx + 6, y + 22],
+                    fill=[(180, 30, 30), (30, 90, 160), (240, 200, 40),
+                          (30, 110, 60), (120, 60, 140), (200, 90, 30)][i])
+    d.rectangle([x + w_ / 2 - 26, y + 26, x + w_ / 2 + 26, y + h_ - 16], fill=(90, 60, 40))
+    d.rectangle([x + w_ / 2 - 32, y + 20, x + w_ / 2 + 32, y + 26], fill=(70, 45, 30))
+    d.ellipse([x + w_ / 2 - 7, y + 6, x + w_ / 2 + 7, y + 20], fill=(200, 160, 120))
+    d.rectangle([x + w_ / 2 - 9, y + 20, x + w_ / 2 + 9, y + 26], fill=(30, 30, 30))
+    d.text((x + 6, y + h_ - 14), "DOHA", font=SANS_B(8), fill=(255, 220, 120))
 
 
 def p_prison(x, y, w_, h_):
-    d.rectangle([x, y, x + w_, y + h_], fill=(200, 190, 170))
-    d.rectangle([x + 20, y + 10, x + w_ - 20, y + h_ - 6], fill=(150, 140, 125))
-    for i in range(3):
-        wx = x + 34 + i * 48
-        d.rectangle([wx, y + 20, wx + 24, y + 38], fill=(40, 40, 45))
-        d.line([(wx + 8, y + 20), (wx + 8, y + 38)], fill=(200, 200, 200), width=2)
-        d.line([(wx + 16, y + 20), (wx + 16, y + 38)], fill=(200, 200, 200), width=2)
-    d.rectangle([x + w_ / 2 - 14, y + h_ - 22, x + w_ / 2 + 14, y + h_ - 6], fill=(60, 50, 40))
+    sky(x, y, w_, h_, (50, 55, 80), (110, 110, 130))
+    sun(x + w_ - 22, y + 12, 8, col=(220, 220, 220))
+    d.rectangle([x, y + h_ - 18, x + w_, y + h_], fill=(35, 35, 40))
+    d.rectangle([x + 12, y + 22, x + w_ - 12, y + h_ - 18], fill=(120, 120, 125))
+    for i in range(5):
+        d.rectangle([x + 20 + i * 30, y + 28, x + 30 + i * 30, y + h_ - 18],
+                    fill=(70, 70, 75))
+    d.rectangle([x + w_ - 34, y + 8, x + w_ - 14, y + h_ - 18], fill=(90, 90, 95))
+    d.polygon([(x + w_ - 38, y + 8), (x + w_ - 10, y + 8), (x + w_ - 24, y - 2)],
+              fill=(60, 60, 65))
+    d.line([(x + w_ - 24, y + 6), (x + 30, y + h_ - 10)], fill=(255, 240, 160), width=2)
+    d.text((x + 6, y + 4), "19:00 UTC", font=SANS_B(8), fill=(255, 240, 160))
 
 
 def p_plane(x, y, w_, h_):
-    sky(x, y, w_, h_, (150, 190, 220), (220, 232, 242))
-    d.rectangle([x, y + h_ - 14, x + w_, y + h_], fill=(110, 110, 115))
-    for i in range(5):
-        d.rectangle([x + 12 + i * 38, y + h_ - 8, x + 30 + i * 38, y + h_ - 5], fill=(240, 220, 60))
-    # parked plane, nose left
-    d.ellipse([x + 30, y + 14, x + 150, y + 34], fill=(235, 235, 240))
-    d.polygon([(x + 150, y + 18), (x + 176, y + 24), (x + 150, y + 30)], fill=(235, 235, 240))
-    d.polygon([(x + 90, y + 14), (x + 104, y + 2), (x + 116, y + 14)], fill=(200, 40, 40))
-    for i in range(5):
-        d.rectangle([x + 44 + i * 18, y + 20, x + 54 + i * 18, y + 26], fill=(120, 170, 210))
-    d.line([(x + w_ - 26, y + 4), (x + w_ - 10, y + 20)], fill=RED, width=4)
-    d.line([(x + w_ - 10, y + 4), (x + w_ - 26, y + 20)], fill=RED, width=4)
+    sky(x, y, w_, h_, (170, 205, 235), (225, 240, 250))
+    d.rectangle([x, y + h_ - 14, x + w_, y + h_], fill=(90, 90, 95))
+    for i in range(6):
+        d.line([(x + 10 + i * 30, y + h_ - 7), (x + 22 + i * 30, y + h_ - 7)],
+               fill=(255, 220, 60), width=2)
+    d.ellipse([x + 22, y + 12, x + w_ - 22, y + 34], fill=(240, 240, 245),
+              outline=(150, 150, 155))
+    d.polygon([(x + w_ - 30, y + 14), (x + w_ - 8, y + 4), (x + w_ - 8, y + 22)],
+              fill=(220, 60, 50))
+    d.polygon([(x + 26, y + 34), (x + 40, y + 44), (x + 46, y + 34)], fill=(200, 200, 205))
+    for i in range(4):
+        d.ellipse([x + 44 + i * 22, y + 20, x + 52 + i * 22, y + 28], fill=(60, 120, 180))
+    d.rectangle([x + 8, y + h_ - 30, x + 52, y + h_ - 14], fill=(160, 150, 130))
+    d.text((x + 6, y + 4), "6 DAYS", font=SANS_B(8), fill=(120, 30, 20), anchor="la")
 
 
 def p_flood(x, y, w_, h_):
-    sky(x, y, w_, h_, (120, 140, 170), (180, 195, 215))
-    d.rectangle([x, y + h_ - 18, x + w_, y + h_], fill=(90, 130, 170))
-    for tx, tw_ in [(x + 16, 44), (x + 76, 52), (x + 142, 40)]:
-        d.polygon([(tx, y + h_ - 18), (tx + tw_ / 2, y + h_ - 44), (tx + tw_, y + h_ - 18)],
-                  fill=(235, 230, 215))
-        d.line([(tx + tw_ / 2, y + h_ - 44), (tx + tw_ / 2, y + h_ - 18)], fill=(150, 140, 120), width=2)
-    for rx in (x + 30, x + 90, x + 150):
-        d.line([(rx, y + 4), (rx - 4, y + 14)], fill=(200, 215, 235), width=2)
-        d.line([(rx + 12, y + 8), (rx + 8, y + 18)], fill=(200, 215, 235), width=2)
+    sky(x, y, w_, h_, (120, 140, 160), (190, 200, 210))
+    for i in range(8):
+        d.line([(x + 10 + i * 22, y + 4), (x + 4 + i * 22, y + 18)],
+               fill=(200, 215, 230), width=1)
+    d.rectangle([x, y + h_ * 0.55, x + w_, y + h_], fill=(90, 140, 180))
+    for tx in [x + 14, x + 66, x + 118]:
+        d.polygon([(tx, y + 18), (tx + 26, y + 18), (tx + 13, y + 4)], fill=(240, 235, 210))
+        d.rectangle([tx + 2, y + 18, tx + 24, y + h_ * 0.55], fill=(210, 200, 170))
+    for i in range(5):
+        d.line([(x + 8 + i * 36, y + h_ - 8), (x + 30 + i * 36, y + h_ - 8)],
+               fill=(180, 220, 245), width=2)
+    d.text((x + 6, y + h_ - 12), "12 CAMPS", font=SANS_B(8), fill=(255, 255, 255), anchor="la")
 
 
 def p_village(x, y, w_, h_):
-    sky(x, y, w_, h_, (220, 170, 110), (245, 205, 150))
-    d.rectangle([x, y + h_ - 12, x + w_, y + h_], fill=(150, 110, 70))
-    for hx_, hw_ in [(x + 14, 46), (x + 74, 54), (x + 140, 44)]:
-        d.rectangle([hx_, y + h_ - 34, hx_ + hw_, y + h_ - 12], fill=(120, 85, 50))
-        d.polygon([(hx_ - 4, y + h_ - 34), (hx_ + hw_ / 2, y + h_ - 48), (hx_ + hw_ + 4, y + h_ - 34)],
-                  fill=(90, 60, 35))
-    for fx in (x + 30, x + 100, x + 160):
-        d.polygon([(fx, y + h_ - 12), (fx + 8, y + h_ - 34), (fx + 16, y + h_ - 12)], fill=(255, 120, 20))
-        d.polygon([(fx + 4, y + h_ - 12), (fx + 9, y + h_ - 24), (fx + 14, y + h_ - 12)], fill=(255, 190, 60))
-    d.ellipse([x + w_ - 44, y + 6, x + w_ - 20, y + 26], fill=(110, 110, 110))
+    sky(x, y, w_, h_, (230, 190, 140), (245, 220, 180))
+    d.rectangle([x, y + h_ - 12, x + w_, y + h_], fill=(140, 100, 60))
+    for hx in [x + 10, x + 62, x + 114]:
+        d.polygon([(hx, y + 30), (hx + 20, y + 30), (hx + 10, y + 16)], fill=(120, 80, 40))
+        d.rectangle([hx + 2, y + 30, hx + 18, y + h_ - 12], fill=(180, 140, 90))
+    for sx, sy, sr in [(x + 40, y + 10, 9), (x + 96, y + 6, 11), (x + 150, y + 10, 9)]:
+        d.ellipse([sx - sr, sy - sr // 2, sx + sr, sy + sr // 2], fill=(80, 80, 85))
+    for fx, fy in [(x + 46, y + 28), (x + 102, y + 24), (x + 156, y + 28)]:
+        d.polygon([(fx, fy - 8), (fx + 5, fy), (fx - 5, fy)], fill=(255, 120, 30))
+    d.text((x + 6, y + h_ - 12), "30+ KILLED", font=SANS_B(8), fill=(255, 255, 255), anchor="la")
 
 
 def p_power(x, y, w_, h_):
-    d.rectangle([x, y, x + w_, y + h_], fill=(22, 26, 44))
-    for bx, bw_, bh_ in [(x + 14, 26, 26), (x + 48, 22, 34), (x + 76, 28, 22), (x + 110, 24, 30)]:
-        d.rectangle([bx, y + h_ - 6 - bh_, bx + bw_, y + h_ - 6], fill=(50, 58, 80))
-        for wy in range(2):
-            d.rectangle([bx + 4, y + h_ - 6 - bh_ + 6 + wy * 10, bx + bw_ - 4,
-                         y + h_ - 6 - bh_ + 10 + wy * 10], fill=(240, 200, 60))
-    # pylon
-    px = x + w_ - 34
-    d.line([(px, y + 6), (px, y + h_ - 6)], fill=(180, 180, 190), width=3)
-    d.line([(px - 14, y + 10), (px + 14, y + 10)], fill=(180, 180, 190), width=3)
-    d.line([(px - 10, y + 18), (px + 10, y + 18)], fill=(180, 180, 190), width=2)
-    d.polygon([(px - 22, y + 26), (px - 16, y + 34), (px - 20, y + 34), (px - 12, y + 44)],
-              fill=(255, 220, 60))
-    d.text((x + 10, y + 4), "ALL-DAY CUTS", font=SANS_B(8), fill=(255, 220, 60))
+    d.rectangle([x, y, x + w_, y + h_], fill=(25, 28, 45))
+    for i in range(30):
+        d.ellipse([x + (i * 37) % w_, y + (i * 17) % 20, x + (i * 37) % w_ + 2,
+                   y + (i * 17) % 20 + 2], fill=(220, 220, 240))
+    for hx in [x + 14, x + 70, x + 126]:
+        d.rectangle([hx, y + 34, hx + 34, y + h_ - 8], fill=(50, 50, 70))
+        d.polygon([(hx - 3, y + 34), (hx + 17, y + 22), (hx + 37, y + 34)], fill=(35, 35, 55))
+        d.rectangle([hx + 6, y + 42, hx + 12, y + 48], fill=(255, 220, 90))
+        d.rectangle([hx + 22, y + 42, hx + 28, y + 48], fill=(40, 40, 50))
+    d.line([(x + 30, y + 8), (x + 30, y + 34)], fill=(120, 120, 130), width=2)
+    d.line([(x + 18, y + 12), (x + 42, y + 12)], fill=(120, 120, 130), width=2)
+    d.line([(x + 24, y + 18), (x + 36, y + 18)], fill=(120, 120, 130), width=2)
+    d.polygon([(x + 30, y + 6), (x + 34, y + 12), (x + 30, y + 12), (x + 34, y + 18),
+               (x + 28, y + 12), (x + 32, y + 12)], fill=(255, 220, 60))
+    d.text((x + 6, y + h_ - 12), "ALL-DAY CUTS", font=SANS_B(8), fill=(255, 220, 90), anchor="la")
 
 
 def p_march(x, y, w_, h_):
-    sky(x, y, w_, h_, (170, 200, 225), (225, 235, 240))
-    for i, px in enumerate([x + 20, x + 52, x + 84, x + 116, x + 148, x + 174]):
-        col = [(200, 60, 50), (40, 90, 160), (230, 200, 40)][i % 3]
-        d.ellipse([px - 6, y + h_ - 30, px + 6, y + h_ - 18], fill=(60, 50, 45))
-        d.polygon([(px - 9, y + h_ - 18), (px, y + h_ - 28), (px + 9, y + h_ - 18),
-                   (px + 9, y + h_ - 6), (px - 9, y + h_ - 6)], fill=col)
-    d.rectangle([x + w_ / 2 - 52, y + 6, x + w_ / 2 + 52, y + 18], fill=(255, 255, 255),
-                outline=(150, 150, 150))
-    d.text((x + w_ / 2, y + 8), "ELECCIONES", font=SANS_B(8), fill=NAVY, anchor="ma")
+    sky(x, y, w_, h_, (150, 200, 230), (220, 235, 245))
+    d.rectangle([x, y + h_ - 10, x + w_, y + h_], fill=(120, 120, 115))
+    for i, px in enumerate([x + 20, x + 48, x + 76, x + 104, x + 132, x + 160]):
+        col = [(200, 60, 50), (40, 90, 160), (230, 180, 40), (30, 110, 60),
+               (120, 60, 140), (200, 60, 50)][i]
+        d.ellipse([px - 8, y + 30, px + 8, y + 46], fill=(60, 50, 45))
+        d.polygon([(px - 11, y + 46), (px, y + 36), (px + 11, y + 46),
+                   (px + 11, y + h_ - 10), (px - 11, y + h_ - 10)], fill=col)
+    for fx in [x + 30, x + 90, x + 150]:
+        d.line([(fx, y + 14), (fx, y + 34)], fill=(80, 80, 80), width=2)
+        d.polygon([(fx, y + 14), (fx + 16, y + 19), (fx, y + 24)],
+                  fill=[(255, 220, 0), (0, 90, 180), (220, 40, 40)][[x + 30, x + 90, x + 150].index(fx)])
+    d.text((x + w_ / 2, y + 4), "ELECCIONES", font=SANS_B(9), fill=NAVY, anchor="ma")
 
 
 def p_strike(x, y, w_, h_):
-    sky(x, y, w_, h_, (190, 205, 220), (230, 235, 240))
-    d.rectangle([x, y + h_ - 14, x + w_, y + h_], fill=(110, 110, 115))
-    # bus
-    d.rounded_rectangle([x + 20, y + 12, x + 120, y + h_ - 16], radius=6, fill=(40, 110, 180))
-    for i in range(4):
-        d.rectangle([x + 28 + i * 22, y + 18, x + 44 + i * 22, y + 26], fill=(180, 220, 240))
-    d.ellipse([x + 34, y + h_ - 20, x + 46, y + h_ - 8], fill=(20, 20, 20))
-    d.ellipse([x + 94, y + h_ - 20, x + 106, y + h_ - 8], fill=(20, 20, 20))
-    # barrier
-    d.rectangle([x + 132, y + 20, x + w_ - 12, y + 28], fill=(240, 200, 40))
-    d.rectangle([x + 132, y + 20, x + w_ - 12, y + 28], outline=(0, 0, 0))
-    for i in range(4):
-        d.rectangle([x + 138 + i * 14, y + 20, x + 146 + i * 14, y + 28], fill=(0, 0, 0))
-    d.line([(x + 140, y + 28), (x + 140, y + h_ - 14)], fill=(0, 0, 0), width=3)
-    d.line([(x + w_ - 20, y + 28), (x + w_ - 20, y + h_ - 14)], fill=(0, 0, 0), width=3)
+    sky(x, y, w_, h_, (200, 210, 220), (235, 240, 245))
+    d.rectangle([x, y + h_ - 14, x + w_, y + h_], fill=(70, 70, 75))
+    for i in range(5):
+        d.line([(x + 8 + i * 36, y + h_ - 7), (x + 26 + i * 36, y + h_ - 7)],
+               fill=(255, 220, 60), width=2)
+    for tx in [x + 12, x + 82]:
+        d.rectangle([tx, y + 22, tx + 52, y + h_ - 14], fill=(40, 90, 160))
+        d.rectangle([tx + 40, y + 14, tx + 52, y + 22], fill=(200, 200, 205))
+        d.ellipse([tx + 8, y + h_ - 20, tx + 16, y + h_ - 12], fill=(20, 20, 20))
+        d.ellipse([tx + 36, y + h_ - 20, tx + 44, y + h_ - 12], fill=(20, 20, 20))
+    for bx in [x + 150, x + 164]:
+        d.rectangle([bx, y + h_ - 26, bx + 10, y + h_ - 14], fill=(220, 60, 40))
+        d.rectangle([bx + 2, y + h_ - 30, bx + 8, y + h_ - 26], fill=(200, 200, 200))
+    d.text((x + w_ / 2, y + 4), "DAY 6", font=SANS_B(9), fill=(180, 30, 20), anchor="ma")
 
 
 def p_podium(x, y, w_, h_):
-    sky(x, y, w_, h_, (170, 190, 215), (225, 230, 238))
-    # Roman columns / Circus Maximus hint
-    for cx in (x + 18, x + 52, x + w_ - 64, x + w_ - 30):
-        d.rectangle([cx, y + 10, cx + 12, y + h_ - 6], fill=(215, 210, 195))
-        d.rectangle([cx - 2, y + 8, cx + 14, y + 12], fill=(200, 195, 180))
-    d.polygon([(x + w_ / 2 - 46, y + h_ - 6), (x + w_ / 2 - 30, y + h_ - 30),
-               (x + w_ / 2 + 30, y + h_ - 30), (x + w_ / 2 + 46, y + h_ - 6)], fill=(90, 40, 50))
-    d.ellipse([x + w_ / 2 - 8, y + h_ - 44, x + w_ / 2 + 8, y + h_ - 30], fill=(60, 50, 45))
-    d.line([(x + w_ / 2 + 4, y + h_ - 36), (x + w_ / 2 + 18, y + h_ - 44)], fill=(40, 40, 40), width=2)
-    d.ellipse([x + w_ / 2 + 18, y + h_ - 48, x + w_ / 2 + 22, y + h_ - 44], fill=(40, 40, 40))
+    sky(x, y, w_, h_, (240, 220, 190), (250, 240, 220))
+    for cx in [x + 18, x + 58, x + 98, x + 138, x + 168]:
+        d.rectangle([cx - 6, y + 12, cx + 6, y + h_ - 20], fill=(230, 225, 210))
+        d.rectangle([cx - 10, y + 8, cx + 10, y + 12], fill=(220, 210, 190))
+        d.rectangle([cx - 10, y + h_ - 20, cx + 10, y + h_ - 16], fill=(220, 210, 190))
+    d.rectangle([x + w_ / 2 - 22, y + 34, x + w_ / 2 + 22, y + h_ - 12], fill=(120, 70, 40))
+    d.rectangle([x + w_ / 2 - 28, y + 28, x + w_ / 2 + 28, y + 34], fill=(90, 50, 30))
+    d.ellipse([x + w_ / 2 - 7, y + 12, x + w_ / 2 + 7, y + 26], fill=(200, 160, 120))
+    d.rectangle([x + w_ / 2 - 9, y + 26, x + w_ / 2 + 9, y + 32], fill=(30, 30, 35))
+    for i, px in enumerate([x + 16, x + 40, x + 146, x + 168]):
+        d.ellipse([px - 6, y + h_ - 20, px + 6, y + h_ - 8], fill=(60, 50, 45))
+    d.text((x + w_ / 2, y + h_ - 10), "ATREJU", font=SANS_B(7), fill=(255, 255, 255), anchor="ma")
 
 
-def p_storm(x, y, w_, h_):
-    sky(x, y, w_, h_, (110, 125, 150), (170, 185, 205))
-    d.ellipse([x + 20, y + 4, x + 80, y + 20], fill=(90, 95, 110))
-    d.ellipse([x + 60, y + 10, x + 120, y + 26], fill=(80, 85, 100))
-    for rx in (x + 30, x + 70, x + 110, x + 150):
-        d.line([(rx, y + 26), (rx - 4, y + 36)], fill=(200, 215, 235), width=2)
-    # fallen tree
-    d.line([(x + 30, y + h_ - 8), (x + 110, y + h_ - 30)], fill=(90, 60, 35), width=5)
-    d.ellipse([x + 104, y + h_ - 38, x + 130, y + h_ - 16], fill=(40, 110, 60))
-    d.ellipse([x + 60, y + h_ - 26, x + 86, y + h_ - 6], fill=(50, 120, 65))
-    d.rectangle([x + w_ - 40, y + h_ - 22, x + w_ - 14, y + h_ - 6], fill=(200, 200, 200))
-    d.text((x + w_ - 27, y + h_ - 20), "!", font=SANS_B(12), fill=RED, anchor="ma")
+def p_missile(x, y, w_, h_):
+    d.rectangle([x, y, x + w_, y + h_], fill=(18, 22, 45))
+    for i in range(24):
+        d.ellipse([x + (i * 41) % w_, y + (i * 13) % 22, x + (i * 41) % w_ + 2,
+                   y + (i * 13) % 22 + 2], fill=(220, 220, 240))
+    for bx, bw_, bh_ in [(x + 8, 26, 30), (x + 40, 20, 40), (x + 66, 30, 24),
+                         (x + 102, 22, 36), (x + 130, 28, 28), (x + 162, 18, 34)]:
+        d.rectangle([bx, y + h_ - 8 - bh_, bx + bw_, y + h_ - 8], fill=(45, 45, 65))
+        for wy in range(2):
+            d.rectangle([bx + 5, y + h_ - 8 - bh_ + 6 + wy * 12, bx + 10,
+                         y + h_ - 8 - bh_ + 11 + wy * 12], fill=(255, 220, 90))
+    d.line([(x + 30, y + 6), (x + 70, y + 16), (x + 110, y + 30), (x + 138, y + 42)],
+           fill=(255, 200, 80), width=2)
+    for ex, ey, er in [(x + 138, y + 42, 10), (x + 150, y + 30, 7)]:
+        for dx, dy in [(0, -er), (er, -er // 2), (er, er // 2), (0, er),
+                       (-er, er // 2), (-er, -er // 2)]:
+            d.line([(ex, ey), (ex + dx, ey + dy)], fill=(255, 170, 40), width=2)
+        d.ellipse([ex - 4, ey - 4, ex + 4, ey + 4], fill=(255, 220, 90))
+    d.text((x + 6, y + 4), "3RD NIGHT", font=SANS_B(8), fill=(255, 220, 90))
+
+
+def p_hercules(x, y, w_, h_):
+    sky(x, y, w_, h_, (170, 200, 220), (225, 235, 245))
+    d.polygon([(x + 8, y + 30), (x + 30, y + 26), (x + 60, y + 22), (x + 90, y + 22),
+               (x + 110, y + 26), (x + 130, y + 30), (x + 150, y + 34), (x + 168, y + 38)],
+              fill=(120, 140, 120))
+    d.rectangle([x, y + h_ - 12, x + w_, y + h_], fill=(90, 90, 95))
+    for i in range(5):
+        d.line([(x + 10 + i * 36, y + h_ - 6), (x + 28 + i * 36, y + h_ - 6)],
+               fill=(255, 220, 60), width=2)
+    d.ellipse([x + 24, y + 18, x + w_ - 24, y + 40], fill=(150, 155, 160),
+              outline=(110, 115, 120))
+    d.polygon([(x + w_ - 32, y + 20), (x + w_ - 10, y + 8), (x + w_ - 10, y + 30)],
+              fill=(130, 135, 140))
+    for px in [x + 52, x + 78, x + 104, x + 130]:
+        d.line([(px, y + 14), (px, y + 44)], fill=(90, 95, 100), width=2)
+        d.line([(px - 6, y + 22), (px + 6, y + 36)], fill=(90, 95, 100), width=2)
+    for i in range(3):
+        d.ellipse([x + 56 + i * 20, y + 26, x + 62 + i * 20, y + 32], fill=(60, 120, 180))
+    for i, px in enumerate([x + 20, x + 38, x + 56]):
+        d.ellipse([px - 5, y + h_ - 22, px + 5, y + h_ - 12], fill=(60, 50, 45))
+        d.rectangle([px - 6, y + h_ - 12, px + 6, y + h_ - 2],
+                    fill=[(200, 60, 50), (40, 90, 160), (230, 180, 40)][i])
+    d.text((x + 6, y + h_ - 12), "3 PLANES", font=SANS_B(8), fill=(255, 255, 255), anchor="la")
 
 
 def p_racecar(x, y, w_, h_):
-    sky(x, y, w_, h_, (200, 170, 120), (240, 210, 160))
-    d.rectangle([x, y + h_ - 16, x + w_, y + h_], fill=(70, 70, 75))
+    sky(x, y, w_, h_, (200, 220, 240), (240, 245, 250))
+    d.rectangle([x, y + 10, x + w_, y + 26], fill=(60, 60, 70))
     for i in range(8):
-        d.rectangle([x + 6 + i * 24, y + h_ - 9, x + 18 + i * 24, y + h_ - 6],
-                    fill=(255, 255, 255) if i % 2 == 0 else (20, 20, 20))
-    # F1 car
-    d.polygon([(x + 30, y + 26), (x + 150, y + 22), (x + 172, y + 30), (x + 150, y + 34),
-               (x + 40, y + 36)], fill=(200, 30, 40))
-    d.polygon([(x + 84, y + 22), (x + 96, y + 8), (x + 112, y + 8), (x + 118, y + 22)], fill=(180, 20, 30))
-    d.polygon([(x + 148, y + 20), (x + 168, y + 8), (x + 172, y + 20)], fill=(160, 15, 25))
-    d.ellipse([x + 52, y + 30, x + 70, y + 44], fill=(20, 20, 20))
-    d.ellipse([x + 126, y + 30, x + 144, y + 44], fill=(20, 20, 20))
-    d.ellipse([x + 58, y + 34, x + 64, y + 40], fill=(150, 150, 150))
-    d.ellipse([x + 132, y + 34, x + 138, y + 40], fill=(150, 150, 150))
+        d.rectangle([x + 8 + i * 22, y + 14, x + 16 + i * 22, y + 22],
+                    fill=(255, 220, 90) if i % 2 else (40, 40, 50))
+    d.rectangle([x, y + h_ - 16, x + w_, y + h_], fill=(70, 70, 75))
+    for i in range(6):
+        d.line([(x + 8 + i * 30, y + h_ - 8), (x + 24 + i * 30, y + h_ - 8)],
+               fill=(255, 255, 255), width=2)
+    d.polygon([(x + 30, y + 34), (x + 95, y + 30), (x + 130, y + 36), (x + 128, y + 46),
+               (x + 40, y + 48)], fill=(200, 30, 30))
+    d.polygon([(x + 95, y + 30), (x + 118, y + 26), (x + 130, y + 36)], fill=(160, 20, 20))
+    d.ellipse([x + 44, y + 42, x + 60, y + 52], fill=(20, 20, 20))
+    d.ellipse([x + 104, y + 42, x + 120, y + 52], fill=(20, 20, 20))
+    d.ellipse([x + 48, y + 45, x + 56, y + 49], fill=(180, 180, 185))
+    d.ellipse([x + 108, y + 45, x + 116, y + 49], fill=(180, 180, 185))
+    for i in range(3):
+        d.line([(x + 8 + i * 8, y + 38), (x + 20 + i * 8, y + 38)], fill=(255, 255, 255), width=2)
+    d.text((x + 6, y + h_ - 12), "POLE", font=SANS_B(8), fill=(255, 255, 255), anchor="la")
 
 
 def p_rocket(x, y, w_, h_):
-    d.rectangle([x, y, x + w_, y + h_], fill=(16, 22, 48))
-    for sx, sy in [(x + 16, y + 8), (x + 50, y + 14), (x + 120, y + 6), (x + 160, y + 12), (x + 90, y + 4)]:
-        d.ellipse([sx, sy, sx + 2, sy + 2], fill=(255, 255, 255))
-    cx = x + w_ / 2
-    d.polygon([(cx - 12, y + h_ - 14), (cx - 12, y + 14), (cx, y + 2), (cx + 12, y + 14),
-               (cx + 12, y + h_ - 14)], fill=(240, 240, 245))
-    d.polygon([(cx - 12, y + 34), (cx - 24, y + h_ - 16), (cx - 12, y + h_ - 22)], fill=(200, 40, 40))
-    d.polygon([(cx + 12, y + 34), (cx + 24, y + h_ - 16), (cx + 12, y + h_ - 22)], fill=(200, 40, 40))
-    d.ellipse([cx - 5, y + 18, cx + 5, y + 28], fill=(40, 90, 160))
-    d.polygon([(cx - 6, y + h_ - 14), (cx, y + h_ - 2), (cx + 6, y + h_ - 14)], fill=(255, 170, 40))
-    d.ellipse([cx - 10, y + h_ - 8, cx + 10, y + h_ - 2], fill=(255, 220, 120))
+    d.rectangle([x, y, x + w_, y + h_], fill=(15, 20, 45))
+    for i in range(24):
+        d.ellipse([x + (i * 43) % w_, y + (i * 11) % 24, x + (i * 43) % w_ + 2,
+                   y + (i * 11) % 24 + 2], fill=(220, 220, 240))
+    d.rectangle([x + w_ / 2 - 14, y + h_ - 12, x + w_ / 2 + 14, y + h_], fill=(90, 90, 100))
+    d.rectangle([x + w_ / 2 - 7, y + 8, x + w_ / 2 + 7, y + 40], fill=(240, 240, 245))
+    d.polygon([(x + w_ / 2 - 7, y + 8), (x + w_ / 2, y - 2), (x + w_ / 2 + 7, y + 8)],
+              fill=(220, 60, 50))
+    d.polygon([(x + w_ / 2 - 7, y + 30), (x + w_ / 2 - 16, y + 44), (x + w_ / 2 - 7, y + 40)],
+              fill=(220, 60, 50))
+    d.polygon([(x + w_ / 2 + 7, y + 30), (x + w_ / 2 + 16, y + 44), (x + w_ / 2 + 7, y + 40)],
+              fill=(220, 60, 50))
+    d.ellipse([x + w_ / 2 - 4, y + 14, x + w_ / 2 + 4, y + 22], fill=(60, 120, 180))
+    for fx, fy in [(x + w_ / 2 - 4, y + 44), (x + w_ / 2 + 2, y + 48), (x + w_ / 2 - 1, y + 52)]:
+        d.polygon([(fx, fy - 6), (fx + 4, fy), (fx - 4, fy)], fill=(255, 170, 40))
+    for sx, sy, sr in [(x + w_ / 2 - 22, y + h_ - 8, 8), (x + w_ / 2 + 20, y + h_ - 6, 10)]:
+        d.ellipse([sx - sr, sy - sr // 2, sx + sr, sy + sr // 2], fill=(180, 180, 190))
+    d.text((x + 6, y + 4), "19:48 UTC", font=SANS_B(8), fill=(255, 220, 90))
 
 
 def p_football(x, y, w_, h_):
-    sky(x, y, w_, h_, (120, 180, 110), (200, 230, 190))
-    d.rectangle([x, y + h_ - 12, x + w_, y + h_], fill=(60, 140, 70))
-    # goal
-    d.rectangle([x + w_ / 2 - 56, y + 8, x + w_ / 2 + 56, y + h_ - 12], outline=(255, 255, 255), width=3)
-    for gx in range(x + w_ // 2 - 56, x + w_ // 2 + 56, 14):
-        d.line([(gx, y + 8), (gx, y + h_ - 12)], fill=(255, 255, 255), width=1)
-    # ball
-    d.ellipse([x + w_ / 2 - 13, y + h_ - 34, x + w_ / 2 + 13, y + h_ - 8], fill=(255, 255, 255),
-              outline=(0, 0, 0))
-    d.polygon([(x + w_ / 2 - 4, y + h_ - 28), (x + w_ / 2 + 4, y + h_ - 28),
-               (x + w_ / 2 + 6, y + h_ - 20), (x + w_ / 2, y + h_ - 16),
-               (x + w_ / 2 - 6, y + h_ - 20)], fill=(0, 0, 0))
+    sky(x, y, w_, h_, (60, 140, 80), (120, 200, 130))
+    d.rectangle([x, y + 8, x + w_, y + 26], fill=(50, 50, 60))
+    for i in range(14):
+        d.ellipse([x + 6 + i * 13, y + 12, x + 12 + i * 13, y + 18],
+                  fill=[(240, 240, 240), (220, 60, 50), (40, 90, 160), (230, 180, 40)][i % 4])
+    d.rectangle([x, y + 26, x + w_, y + h_], fill=(40, 160, 70))
+    for i in range(4):
+        d.line([(x + 10 + i * 46, y + 34), (x + 40 + i * 46, y + 34)],
+               fill=(220, 240, 220), width=1)
+    d.ellipse([x + w_ / 2 - 42, y + 30, x + w_ / 2 + 42, y + h_ - 6],
+              outline=(255, 255, 255), width=2)
+    d.line([(x + w_ / 2, y + 30), (x + w_ / 2, y + h_ - 6)], fill=(255, 255, 255), width=2)
+    d.ellipse([x + w_ / 2 - 14, y + h_ - 26, x + w_ / 2 + 14, y + h_ - 6],
+              fill=(255, 255, 255), outline=(40, 40, 40))
+    d.polygon([(x + w_ / 2 - 6, y + h_ - 22), (x + w_ / 2 + 2, y + h_ - 18),
+               (x + w_ / 2 - 2, y + h_ - 10), (x + w_ / 2 - 8, y + h_ - 14)],
+              fill=(30, 30, 30))
+    d.text((x + w_ / 2, y + 2), "16 SIDES", font=SANS_B(8), fill=(255, 255, 255), anchor="ma")
 
 
-SCENES = dict(ballot=p_ballot, bitcoin=p_bitcoin, tanker=p_tanker, forum=p_forum,
-              prison=p_prison, plane=p_plane, flood=p_flood, village=p_village,
-              power=p_power, march=p_march, strike=p_strike, podium=p_podium,
-              storm=p_storm, racecar=p_racecar, rocket=p_rocket, football=p_football)
+SCENES = {"ballot": p_ballot, "bitcoin": p_bitcoin, "tanker": p_tanker, "forum": p_forum,
+          "prison": p_prison, "plane": p_plane, "flood": p_flood, "village": p_village,
+          "power": p_power, "march": p_march, "strike": p_strike, "podium": p_podium,
+          "missile": p_missile, "hercules": p_hercules, "racecar": p_racecar,
+          "rocket": p_rocket, "football": p_football}
 
 
 px0, py0, cw, ch, gx, gy = 12, 436, 195, 102, 6, 5
@@ -569,9 +664,9 @@ for pts in CONTINENTS.values():
 
 PINS = [(1, 30, 50), (2, -16, 13), (3, 62, 29), (5, 56, 25), (6, 51, 25),
         (7, -97, 31), (8, 77, 21), (9, 34, 31), (10, 8, 9), (11, 32, 49),
-        (12, -66, 10), (13, -64, -17), (14, 12, 42), (15, 31, -29),
-        (16, 54, 24), (17, -120, 34), (18, 10, 50)]
-PIN_DX = {5: 6, 6: -6, 11: 4, 1: -4}
+        (12, -66, 10), (13, -64, -17), (14, 12, 42), (15, 47, 25),
+        (16, 54, 24), (17, -120, 34), (18, 139, -4)]
+PIN_DX = {5: 8, 6: 0, 15: -8, 11: 4, 1: -4}
 for n, lo, la in PINS:
     px, py = proj(lo, la)
     px += PIN_DX.get(n, 0)
@@ -593,21 +688,23 @@ ALSO = [
     (30, "Kashmir: first snow of the season clears the smog"),
     (31, "Carney wins 2027 Charlemagne Prize"),
     (32, "Geneva: chess title rest day, Sindarov leads 5.5–3.5"),
+    (33, "KZN: gales batter the coast, trees down"),
+    (34, "16 sides play WWC deciders, incl. Ukraine–England"),
 ]
 text(342, 766, "ALSO ON 5 DECEMBER", SANS_B(11), fill=NAVY)
 for i, (n, s) in enumerate(ALSO):
-    col = 0 if i < 7 else 1
-    row = i % 7
+    col = i // 8
+    row = i % 8
     ax = 342 + col * 338
-    ay = 784 + row * 18
+    ay = 784 + row * 14
     text(ax, ay, f"{n}.", SANS_B(10), fill=RED)
     text(ax + 22, ay, s, SANS(10))
 
 # ---------------------------------------------------------------- region bar
-REGIONS = [("MIDDLE EAST", 6, (172, 32, 32)), ("EUROPE", 5, (18, 110, 60)),
+REGIONS = [("MIDDLE EAST", 7, (172, 32, 32)), ("EUROPE", 5, (18, 110, 60)),
            ("SOUTH ASIA", 4, (230, 120, 40)), ("E. EUROPE", 3, (180, 100, 30)),
            ("NORTH AMERICA", 3, (24, 84, 160)), ("WEST AFRICA", 2, (120, 80, 160)),
-           ("OCEANIA", 2, (18, 110, 110)), ("S. AMERICA", 2, (60, 140, 60)),
+           ("OCEANIA", 3, (18, 110, 110)), ("S. AMERICA", 2, (60, 140, 60)),
            ("AFRICA", 2, (200, 90, 140)), ("GLOBAL", 1, (90, 90, 90)),
            ("E. ASIA", 1, (200, 120, 20)), ("SE ASIA", 1, (100, 60, 140))]
 text(12, 916, "REGIONS:", SANS_B(10), fill=NAVY)
@@ -624,8 +721,8 @@ for name, cnt, col in REGIONS:
 # ---------------------------------------------------------------- timeline
 d.rectangle([0, 934, W, 954], fill=NAVY2)
 text(12, 939, "TIMELINE (UTC)", SANS_B(10), fill=GOLD_L)
-text(140, 939, "02:06 BTC $43,671  ·  04:56 Tanker hit off Fujairah  ·  08:00 Gambia polls open  ·  "
-     "14:45 MI6 speech  ·  17:00 Gambia polls close  ·  19:00 Fort Hood due  ·  19:48 NROL-132 due",
+text(140, 939, "00:29 Riyadh downed  ·  02:06 BTC $43,671  ·  04:56 Tanker hit  ·  08:00 polls open  ·  "
+     "14:45 MI6 speech  ·  17:00 polls close  ·  19:00 Fort Hood due  ·  19:48 NROL-132 due",
      SANS(10), fill=(255, 255, 255))
 
 # ---------------------------------------------------------------- footer: DATE CHECK + HOW SURE

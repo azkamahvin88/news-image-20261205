@@ -108,7 +108,9 @@ Pictured (4–18):
 - **(15) KZN gales — REPORTED (SAWS, SABC, Citizen; live #1).** Severe Saturday storms fell trees, ripped roofs, collapsed walls along the KwaZulu-Natal coast.
 - **(16) F1 Abu Dhabi qualifying — TODAY (F1; live #1/#2 timelines 14:00).** Title decider qualifying; Norris fastest in final practice (live #3 ALSO).
 - **(17) SpaceX NROL-132 — TODAY (SpaceX/VC Star, 5 Dec).** Falcon 9 due 19:48 UTC from Vandenberg SLC-4E; booster B1088 on its 21st flight; NRO reconnaissance satellites.
-- **(18) UEFA WWC deciders — TODAY (UEFA, FIFA; live #1/#2).** 16 sides play 2027 Women's World Cup qualifying round-2 second legs, incl. Ukraine–England.
+- **(15) Riyadh missile downed — CONFIRMED (Reuters, 5 Dec, early Saturday).** Saudi-led coalition intercepted and destroyed a Houthi ballistic missile toward the Riyadh region early Saturday, plus a drone the same morning; civil-defence alert, then all-clear; third night in a row of Houthi fire on the capital. Live #2 has it as hero 2; live #1 and #3 miss it.
+- **(18) Wamena Hercules airlift — CONFIRMED (Antara Foto 5 Dec 16:10 WIB; jawawa.id).** TNI deployed 3 Hercules aircraft to evacuate residents affected by the unrest in Wamena to Jayapura, Biak, South Sulawesi and Java; up to 6 sorties, 100–120 passengers per flight, free. Live #3 has it in its ALSO list; live #1 and #2 miss it. (Evacuation flights also ran Thu 3 Dec — the 3-plane deployment and Saturday boardings are the 5 Dec development.)
+- **(34) UEFA WWC deciders — TODAY (UEFA, FIFA; live #1/#2/#3).** 16 sides play 2027 Women's World Cup qualifying round-2 second legs, incl. Ukraine–England. (Moved to ALSO in v3 to make room for the Riyadh and Wamena pictured stories.)
 
 ALSO (19–32): corroborated by the live top-3 entries' own sourcing (named outlets on their pages) and, where noted, primary reporting: Waltz named White House press secretary (04:30 UTC, live #3 timeline); Zaporizhzhia IAEA repairs (live #3 ALSO; IAEA ceasefire verified above); Farasan pier hit (live #1/#2/#3); Aramco January crude prices (live #3); Taipei defence budget (live #3); Wadephul Pakistan-China trip (live #3); Iran mine claims — CLAIM (Reuters could not verify; Rapid Read 5 Dec); Canary 365 migrants (live #3); Sudan RSF Blue Nile (live #3); Karachi rain 2 killed (live #3); Pacific M6.1 (live #3 timeline 05:49); Kashmir snow (live #3); Carney Charlemagne Prize (live #3); Geneva chess rest day, Sindarov 5.5–3.5 (live #3; FIDE).
 
@@ -148,6 +150,19 @@ no network, no clock. `main.ts` copies the committed `entry.png` to the
 output directory and verifies the copy landed whole. Two runs of
 `main.ts` produce byte-identical output. Renders are reviewed visually
 (full size + 300px downscale for legibility) before the duel.
+
+### v2 → v3 rework (5 Dec ~19:00 UTC, after the first duel: +1 / +1 / −1)
+
+The duel bar (+2 in both directions vs ≥2 of the top 3) was NOT met: vs #1
+and #2 the entry won breadth + faithfulness but lost craft (their drawn
+art is richer) and slightly legibility (their pictured cells are bigger);
+vs #3 (37 stories, best art) it lost narrowly. v3 answers with (a) two
+new pictured stories the top 3 mostly miss — the Riyadh missile downing
+(#1 and #3 miss it) and the Wamena Hercules airlift (#1 and #2 miss it),
+verified above, replacing KZN gales and the WWC deciders (both moved to
+ALSO, so the story count rises 32 → 34); and (b) richer drawn scenes
+everywhere — grid lines, lit windows, flags, crowds, grandstands, runway
+lights, in-scene tags moved off the number-chip corner. No layout change.
 
 ### v1 → v2 rework (5 Dec ~17:45 UTC, after reading the live top 3)
 
