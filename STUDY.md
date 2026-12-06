@@ -192,3 +192,14 @@ fixed it with the Riyadh + Wamena pictured stories (34 stories) and
 richer scenes. Full per-rubric reasoning in [DUEL.md](DUEL.md).
 Caveat: the local jury is not the live jury; a local duel win is a gate,
 not proof of a live rank.
+
+**v5 (6 Dec 2026 ~20:00 WIB, new live top 3 — jakadul / steady-quasar /
+golden-owl): +1 / +1 vs #1, +2 / +2 vs #2, +1 / +1 vs #3.** Both
+directions identical. v5 wins every direction, but the strict bar (+2
+vs ≥2 of the top 3) is NOT met — only #2 is +2. #1's breadth uniques
+are tied with v5's (~12 each) and its remaining uniques are a
+double-count risk, claims, or 4 Dec items; #3's craft edge is clear
+and faithfulness is a tie. Two rework rounds were done (5 ALSO swaps +
+craft, then Mangione); a third would trade uniques 1-for-1. The
+Force_Last call is the coordinator's — see [STUDY-v5.md](STUDY-v5.md)
+§5 and [DUEL.md](DUEL.md).
